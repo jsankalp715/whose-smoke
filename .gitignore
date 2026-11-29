@@ -1,0 +1,6 @@
+# the one boundary file too big for git (77 MB): download it, see README
+data_raw/boundaries/source/INDIA_DISTRICTS.geojson
+# synthetic test fixture (regenerate with scripts/99_make_synthetic_raw.py)
+data_raw_synthetic/
+__pycache__/
+.DS_Store

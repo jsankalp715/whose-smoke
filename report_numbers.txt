@@ -1,0 +1,70 @@
+== Raw data volume
+FIRMS VIIRS NOAA-20 rows downloaded: 199,383   (S-NPP, not used: 174,939)
+OpenAQ locations in box: 117; station-day rows: 14,107; reference-monitor locations with rows: 62
+ERA5 points: 38; hours per point (all seasons): 12,192; point-hours: 463,296
+Processed daily table: 410 rows x 37 columns (385 season days)
+
+== Fires per season (study region India = IN, Punjab of Pakistan = PK)
+2022: IN 53,227 det, 352.2 GW-day, Delhi-bound 175.2 (50%) | PK 10,487 det, 55.9 GW-day, Delhi-bound 20.7 (37%) | PK > IN Delhi-bound: False | fire days 77
+2023: IN 36,022 det, 230.3 GW-day, Delhi-bound 162.3 (70%) | PK 9,897 det, 49.9 GW-day, Delhi-bound 24.0 (48%) | PK > IN Delhi-bound: False | fire days 77
+2024: IN 12,470 det, 64.1 GW-day, Delhi-bound 29.1 (45%) | PK 12,630 det, 64.8 GW-day, Delhi-bound 21.7 (33%) | PK > IN Delhi-bound: False | fire days 77
+2025: IN 5,702 det, 27.5 GW-day, Delhi-bound 19.3 (70%) | PK 11,982 det, 58.8 GW-day, Delhi-bound 23.7 (40%) | PK > IN Delhi-bound: True | fire days 77
+2026: IN 6,104 det, 31.3 GW-day, Delhi-bound 18.6 (59%) | PK 11,475 det, 58.6 GW-day, Delhi-bound 23.0 (39%) | PK > IN Delhi-bound: True | fire days 71
+India detections 2022 -> 2025: 53,227 -> 5,702 = -89.3%
+India FRP 2022 -> 2025: -92.2%
+
+== Delhi PM2.5 (US Embassy monitor, gaps filled from scaled CPCB network mean)
+2022: days 73 (measured 73, estimated 0), mean 111, worst 379 on 03 Nov (2.01x usual), days Severe(>250) 2, Very poor or worse(>120) 29
+2023: days 77 (measured 77, estimated 0), mean 137, worst 358 on 04 Nov (1.44x usual), days Severe(>250) 14, Very poor or worse(>120) 38
+2024: days 77 (measured 77, estimated 0), mean 137, worst 665 on 18 Nov (2.57x usual), days Severe(>250) 10, Very poor or worse(>120) 37
+2025: days 77 (measured 67, estimated 10), mean 126, worst 326 on 12 Nov (1.48x usual), days Severe(>250) 5, Very poor or worse(>120) 37
+2026: days 70 (measured 48, estimated 22), mean 116, worst 318 on 08 Nov (1.28x usual), days Severe(>250) 7, Very poor or worse(>120) 24
+Validation, measured Embassy days vs Delhi network mean:
+   2022: n=31, r=0.960, ratio=0.80
+   2025: n=70, r=0.986, ratio=0.94
+   2026: n=41, r=0.977, ratio=1.12
+
+== Lagged correlations, pooled, log(1+fire) on day t vs log(PM2.5/usual) on t+lag
+n_fires  L0 +0.197 [+0.02,+0.36] n=374 | L1 +0.159 [-0.01,+0.32] n=373 | L2 +0.051 [-0.12,+0.22] n=372 | L3 -0.028 [-0.20,+0.15] n=371 | L4 -0.094 [-0.26,+0.08] n=370 | L5 -0.094 [-0.26,+0.08] n=369
+upw      L0 +0.259 [+0.11,+0.40] n=374 | L1 +0.291 [+0.14,+0.43] n=373 | L2 +0.151 [-0.01,+0.30] n=372 | L3 +0.041 [-0.12,+0.20] n=371 | L4 -0.049 [-0.20,+0.11] n=370 | L5 -0.064 [-0.22,+0.09] n=369
+upw_pk   L0 +0.184 [+0.04,+0.32] n=374 | L1 +0.195 [+0.05,+0.33] n=373 | L2 +0.084 [-0.07,+0.23] n=372 | L3 +0.017 [-0.13,+0.16] n=371 | L4 -0.052 [-0.20,+0.10] n=370 | L5 -0.011 [-0.16,+0.14] n=369
+upw_all  L0 +0.246 [+0.09,+0.39] n=374 | L1 +0.268 [+0.11,+0.41] n=373 | L2 +0.137 [-0.02,+0.29] n=372 | L3 +0.036 [-0.12,+0.19] n=371 | L4 -0.054 [-0.21,+0.10] n=370 | L5 -0.053 [-0.21,+0.11] n=369
+Variance explained at the India x wind peak (lag 1): r^2 = 0.085
+
+== Same pairs on raw PM2.5 level (log), lag 0 and 1 (seasonal co-trend)
+n_fires lag 0: r = +0.687
+n_fires lag 1: r = +0.673
+upw lag 0: r = +0.617
+upw lag 1: r = +0.642
+
+== Per season: lag with the highest r, India x wind vs counts (anomaly)
+2022: India x wind peaks at lag 0 r=+0.41 (counts same lag +0.27)
+2023: India x wind peaks at lag 1 r=+0.35 (counts same lag +0.30)
+2024: India x wind peaks at lag 1 r=+0.33 (counts same lag +0.15)
+2025: India x wind peaks at lag 0 r=+0.30 (counts same lag +0.20)
+2026: India x wind peaks at lag 1 r=+0.26 (counts same lag +0.14)
+
+== Press comparison: same-day India count vs raw PM2.5, 15 Sep - 23 Oct
+2022: r=+0.77 n=38
+2023: r=+0.70 n=39
+2024: r=+0.57 n=39
+2025: r=+0.90 n=39
+2026: r=+0.47 n=38
+
+== Example day: 17 Nov 2024 -> 18 Nov 2024
+2024-11-17: IN 453 det (97% Delhi-bound), PK 817 det (97%), PM2.5 470 (1.86x usual)
+2024-11-18: IN 893 det (90% Delhi-bound), PK 272 det (95%), PM2.5 665 (2.57x usual)
+
+== Site files
+   corr.json: 55 KB
+   daily.json: 119 KB
+   fires_2022.json: 1275 KB
+   fires_2023.json: 952 KB
+   fires_2024.json: 548 KB
+   fires_2025.json: 412 KB
+   fires_2026.json: 407 KB
+   geo.json: 108 KB
+   meta.json: 1 KB
+   wind.json: 176 KB
+   total data 4.0 MB
+Generated: 2026-11-26 07:55 IST | fire data last date: {'2022': '2022-12-01', '2023': '2023-12-01', '2024': '2024-12-01', '2025': '2025-12-01', '2026': '2026-11-25'}

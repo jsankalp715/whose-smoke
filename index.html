@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose smoke is it? Crop fires upwind of Delhi and its autumn PM2.5, 2022–2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  The whole visualisation lives in one fixed 1400 x 990 px "page" (A4 landscape ratio,
+  1.414 : 1). main.js scales this page to fit any window, so nothing ever scrolls and
+  what is printed or screenshotted is identical to what is on screen.
+-->
+<div id="stage">
+<div id="app">
+
+  <!-- ===================== Header: question + answer in one line each ===================== -->
+  <header>
+    <h1>Whose smoke is it? Crop fires upwind of Delhi and its autumn PM2.5, 2022–2026</h1>
+    <!-- the numbers in the lede are filled in by main.js from the data, so they always match it -->
+    <p class="lede" id="lede">Loading…</p>
+    <div id="synthetic-banner" hidden>SYNTHETIC TEST DATA – NOT REAL</div>
+  </header>
+
+  <!-- ===================== A. Map ===================== -->
+  <section id="panel-a" class="panel">
+    <h2><span class="tag">A</span> Where the fires were, and where the wind took the smoke: <span id="a-date">–</span></h2>
+    <p class="read">One dot per satellite fire detection, sized by fire power. <b class="or">Orange</b>: that
+      day's wind was carrying its smoke towards Delhi; <b class="gy">grey</b>: away. Arrows: daily mean wind.</p>
+    <div id="map" class="map">
+      <svg id="map-base"></svg>
+      <canvas id="map-fires"></canvas>
+      <svg id="map-top"></svg>
+    </div>
+    <div id="controls" class="controls">
+      <button id="play" title="Play / pause the season (space bar)">▶</button>
+      <select id="year-select" title="Season shown on the map"></select>
+      <input id="day-slider" type="range" min="0" max="76" step="1" value="0"
+             title="Day of the season (← → keys)">
+    </div>
+    <div id="readout" class="readout"></div>
+  </section>
+
+  <!-- ===================== B. Season calendar ===================== -->
+  <section id="panel-b" class="panel">
+    <h2><span class="tag">B</span> Five seasons day by day: fire power (bars) above Delhi's PM2.5 (cells)</h2>
+    <p class="read">Bar = that day's fire power; the coloured part was blowing towards Delhi from
+      <b class="or">India's Punjab, Haryana &amp; NCR</b> or <b class="pk">Pakistan's Punjab</b>. Cell = Delhi's 24-hour
+      PM2.5 at the US Embassy monitor in CPCB categories (◆ Diwali; • estimated from the CPCB network).</p>
+    <svg id="calendar"></svg>
+  </section>
+
+  <!-- ===================== C. Lag analysis ===================== -->
+  <section id="panel-c" class="panel">
+    <h2><span class="tag">C</span> Do fires and smog line up? Fires on day <i>t</i> against Delhi's PM2.5 on day <i>t</i> + <span id="c-lag-title">1</span></h2>
+    <p class="read">Each dot is one day (log scales; the line and <i>r</i> are for exactly what is plotted).
+      Drag a box to highlight those days in B. Right: <i>r</i> for each delay; click a delay to use it,
+      click a series name to plot it.</p>
+    <div class="c-row">
+      <svg id="scatter"></svg>
+      <div class="c-side">
+        <svg id="correlogram"></svg>
+        <div class="c-controls">
+          <div class="ctl-label">Delhi PM2.5 shown as</div>
+          <div class="seg" id="measure">
+            <button data-v="anom" class="on" title="PM2.5 relative to its centred 15-day median: removes the slow seasonal rise">% above usual</button>
+            <button data-v="pm" title="Raw 24-hour mean PM2.5">level</button>
+          </div>
+          <div class="ctl-label">Seasons included</div>
+          <div id="year-chips" class="chips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    Sources: NASA FIRMS (VIIRS NOAA-20) · OpenAQ (US Embassy New Delhi via AirNow; CPCB, DPCC, UPPCB monitors) · ERA5 via Open-Meteo ·
+    maps: datta07/INDIAN-SHAPEFILES, Natural Earth. <span id="gen"></span> Sankalp Jain, CS7DS4 / CSU44065.
+  </footer>
+</div>
+</div>
+<div id="tooltip" hidden></div>
+
+<script src="lib/d3.v7.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -100,7 +100,7 @@ def main():
 
     OUT_RAW.write_text(json.dumps({"type": "FeatureCollection", "features": full}))
 
-    # ---- 2. States: clip every state that touches the frame, for context ----------
+    # 2. States: clip every state that touches the frame, for context 
     states = json.loads((SRC / "INDIA_STATES.geojson").read_text())
     for f in states["features"]:
         g = shape(f["geometry"])
@@ -115,7 +115,7 @@ def main():
                                       "region": name in CORE_STATES},
                        "geometry": round_coords(mapping(g))})
 
-    # ---- 3. Pakistan's provinces (context on the map; Punjab classifies fires) -------
+    #  3. Pakistan's provinces (context on the map; Punjab classifies fires) 
     pak = json.loads((SRC / "ne_10m_admin1_pakistan.geojson").read_text())
     punjab = [f for f in pak["features"] if f["properties"]["name"] == "Punjab"]
     OUT_PK.write_text(json.dumps({"type": "FeatureCollection", "features": punjab}))

@@ -98,7 +98,7 @@ def main():
         s0 = date(year, 9, 15)
         t = np.array([(d - s0).days for d in days])            # day index rel. to 15 Sep
 
-        # ---------------- weather: one daily wind regime + local noise -------------
+        # weather: one daily wind regime + local noise 
         dirs = np.empty(nd)
         dirs[0] = 300
         for k in range(1, nd):                                 # AR(1) wandering direction
@@ -127,7 +127,7 @@ def main():
                                      "boundary_layer_height": np.round(blh).tolist()}})
         (OUT / "openmeteo" / f"era5_{year}.json").write_text(json.dumps(meteo))
 
-        # ---------------- fires ------------------------------------------------------
+        # fires 
         recs, upw = [], np.zeros(nd)
         blows_to = (dirs + 180) % 360
         for k, d in enumerate(days):
@@ -162,7 +162,7 @@ def main():
             part = fr[(fr["date"] >= c0) & (fr["date"] < c0 + timedelta(days=5))]
             part[cols].to_csv(OUT / "firms" / f"VIIRS_NOAA20_SP_{c0}.csv", index=False)
 
-        # ---------------- PM2.5: season + stagnation + lag-2 fires + Diwali ---------
+        #  PM2.5: season + stagnation + lag-2 fires + Diwali 
         season = 55 + 170 / (1 + np.exp(-(t - 42) / 7))
         blh_mean = blh_max * 0.45
         stagn = (700 / np.clip(blh_mean, 200, None)) ** 0.35

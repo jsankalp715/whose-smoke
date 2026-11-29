@@ -133,9 +133,9 @@ def pearson_ci(x, y, rho_x=None, rho_y=None):
     return out
 
 
-# ----------------------------------------------------------------------------------
+
 # C. Weather first (fires need it for the upwind weight)
-# ----------------------------------------------------------------------------------
+
 def load_weather(raw):
     """-> (points DataFrame, daily DataFrame keyed by point id and IST date)."""
     rows, pts = [], []
@@ -163,9 +163,9 @@ def load_weather(raw):
     return pd.DataFrame(pts), d
 
 
-# ----------------------------------------------------------------------------------
+
 # A. Fires
-# ----------------------------------------------------------------------------------
+
 def load_fires(raw, product, pts, wx, districts, pakistan, log):
     files = sorted(glob.glob(str(raw / "firms" / f"{product}_*.csv")))
     if not files:
@@ -258,9 +258,9 @@ def load_fires(raw, product, pts, wx, districts, pakistan, log):
     return fr
 
 
-# ----------------------------------------------------------------------------------
+
 # D. PM2.5
-# ----------------------------------------------------------------------------------
+
 def load_pm(raw, districts, log, synthetic=False):
     pm = pd.read_csv(raw / "openaq" / "pm25_daily.csv")
     log["D0 station-days downloaded"] = len(pm)
@@ -323,7 +323,7 @@ def main():
     punjab_pid = int(pts.index[pts["name"].str.startswith("Sangrur")][0])
     grid_pids = [int(i) for i in pts.index if str(pts.loc[i, "name"]).startswith("grid")]
 
-    # ---------------- B + D: one daily table per season ---------------------------
+    # B + D: one daily table per season 
     frames, fire_out, wind_out = [], {}, {}
     for y in YEARS:
         start, end = season_range(y)
@@ -421,7 +421,7 @@ def main():
 
     allday = pd.concat(frames, ignore_index=True)
 
-    # ---------------- E. lagged correlations -------------------------------------
+    # E. lagged correlations 
     series = ["n_fires", "frp", "upw", "upw100", "upw_pk", "upw_all", "n_all"]
     targets = ["pm_log", "pm_anom"]
     for c in series:                                   # log(1 + x): x is MW or a count
@@ -453,7 +453,7 @@ def main():
                                                                rho[s + "_l"], rho[t])
     corr["lag1_autocorr"] = {k: round(float(v), 3) for k, v in rho.items()}
 
-    # ---------------- F. write ----------------------------------------------------
+    #  F. write 
     OUT.mkdir(parents=True, exist_ok=True)
     daily_out = {}
     for y in YEARS:

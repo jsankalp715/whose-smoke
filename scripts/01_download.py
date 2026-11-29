@@ -98,9 +98,8 @@ def get(url, headers=None, params=None, tries=5):
     raise SystemExit(f"  ! gave up on {url} after {tries} tries - just run the script again")
 
 
-# ----------------------------------------------------------------------------------
+
 # 1. NASA FIRMS
-# ----------------------------------------------------------------------------------
 def firms_availability(key):
     """Return {product: (min_date, max_date)} from FIRMS' data-availability service."""
     r = get(f"{FIRMS_BASE}/data_availability/csv/{key}/ALL")
@@ -161,9 +160,9 @@ def download_firms(key, years, products, force):
                 d = chunk_end + timedelta(days=1)
 
 
-# ----------------------------------------------------------------------------------
+
 # 2. OpenAQ (PM2.5)
-# ----------------------------------------------------------------------------------
+
 def download_openaq(key, years, force):
     print("== OpenAQ ==")
     if not key:
@@ -233,9 +232,9 @@ def download_openaq(key, years, force):
             f.flush()
 
 
-# ----------------------------------------------------------------------------------
+
 # 3. Open-Meteo (ERA5)
-# ----------------------------------------------------------------------------------
+
 def download_meteo(years, force):
     print("== Open-Meteo ERA5 ==")
     folder = RAW / "openmeteo"
